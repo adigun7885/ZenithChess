@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenith Chess</title>
+  <link rel="stylesheet" href="zenithChess.css">
+</head>
+<body>
+  <!-- Écran d'accueil full-screen -->
+  <div id="start-screen" class="start-screen">
+    <div class="background"></div>
+    <div class="content">
+      <h1>♟ Zenith Chess</h1>
+      <p class="subtitle">Le jeu d'échecs futuriste 2025</p>
+      <form id="player-form">
+        <input type="text" id="player1" placeholder="Nom Joueur 1" required>
+        <input type="text" id="player2" placeholder="Nom Joueur 2" required>
+        <button type="submit">Commencer la Partie</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contenu du jeu -->
+  <div class="app">
+    <header>
+      <h1>♟ Zenith Chess</h1>
+      <div class="controls">
+        <button id="new-game">Nouvelle Partie</button>
+        <button id="undo">Annuler Coup</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="board"></div>
+      <aside id="history"></aside>
+    </main>
+
+    <div id="status"></div>
+  </div>
+
+  <script src="zenithChess.js"></script>
+  <script src="zenithChessUI.js"></script>
+</body>
+</html>

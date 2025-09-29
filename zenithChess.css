@@ -1,0 +1,167 @@
+/* ===================== Body et thème sombre ===================== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #1A1A1D;
+  color: #EEE;
+  height: 100vh;
+}
+
+/* ===================== Écran d'accueil full-screen ===================== */
+.start-screen {
+  position: fixed;
+  top:0; left:0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+}
+
+.start-screen .background {
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: radial-gradient(circle at center, #1A1A1D 0%, #000 100%);
+  z-index: -1;
+  animation: backgroundMove 15s linear infinite;
+}
+
+@keyframes backgroundMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 100% 100%; }
+}
+
+/* Contenu centré */
+.start-screen .content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.start-screen h1 {
+  font-size: 5rem;
+  letter-spacing: 2px;
+  color: #00FFFF;
+  text-shadow: 0 0 20px #00FFFF, 0 0 40px #7F00FF;
+  animation: neon-glow 2s infinite alternate;
+}
+
+.start-screen .subtitle {
+  font-size: 1.5rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Formulaire joueur */
+.start-screen input {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  border: none;
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  width: 200px;
+  text-align: center;
+}
+
+.start-screen button {
+  background: linear-gradient(45deg, #7F00FF, #00FFFF);
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 20px #00FFFF, 0 0 40px #7F00FF;
+}
+.start-screen button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px #00FFFF, 0 0 60px #7F00FF;
+}
+
+/* Animation glow titre */
+@keyframes neon-glow {
+  0% { text-shadow: 0 0 10px #00FFFF, 0 0 20px #7F00FF; }
+  100% { text-shadow: 0 0 40px #00FFFF, 0 0 80px #7F00FF; }
+}
+
+/* ===================== Conteneur principal du jeu ===================== */
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Masqué au départ */
+#board, #history, #status, .controls {
+  display: none;
+}
+
+/* Header et boutons */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  background: rgba(127, 0, 255, 0.8);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background: #00FFFF;
+  color: black;
+}
+
+/* Plateau */
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  aspect-ratio: 1/1;
+  border: 2px solid #444;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: 0.2s all ease-in-out;
+}
+.square.dark { background: #2E2E33; }
+.square.light { background: #B1B1B5; }
+
+/* Historique */
+#history {
+  background: rgba(255,255,255,0.05);
+  padding: 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+/* Statut */
+#status {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
